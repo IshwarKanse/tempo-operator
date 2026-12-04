@@ -7,7 +7,7 @@ import (
 
 	componentbaseconfigv1alpha1 "k8s.io/component-base/config/v1alpha1"
 
-	configv1alpha1 "github.com/grafana/tempo-operator/api/config/v1alpha1"
+	configv1alpha1 "github.com/grafana-community/tempo-operator/api/config/v1alpha1"
 )
 
 // featureGateSetter is a function that sets a feature gate value in the config.
@@ -47,6 +47,10 @@ var featureGates = []featureGateDef{
 	}},
 	{featureGateGRPCEncryption, func(cfg *configv1alpha1.ProjectConfig, enabled bool) {
 		cfg.Gates.GRPCEncryption = enabled
+	}},
+
+	{featureGateTempoTLSCurvePreferences, func(cfg *configv1alpha1.ProjectConfig, enabled bool) {
+		cfg.Gates.Tempo.TLSCurvePreferences = enabled
 	}},
 
 	// Operators & Observability feature gates.
